@@ -32,12 +32,17 @@ a { color: var(--accent); text-underline-offset: 3px; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 76px;
+  min-height: 76px;
+  gap: 16px;
   border-bottom: 1px solid var(--line);
 }
 .logo { font-weight: 600; color: var(--text); text-decoration: none; }
+.nav nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
 .nav nav a {
-  margin-left: 26px;
   color: var(--muted);
   text-decoration: none;
   font-size: 13px;
@@ -93,6 +98,13 @@ h1 {
   margin: -4px 0 8px;
 }
 .headline { color: var(--muted); font-size: 18px; }
+.hero-intro { margin-top: 12px; }
+.availability {
+  margin-top: 12px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
 
 /* ===== Buttons — simple outlined, accent on hover ===== */
 .buttons {
@@ -169,9 +181,12 @@ h3 { font-size: 18px; font-weight: 600; color: var(--text); }
 .timeline strong { display: block; font-size: 16px; font-weight: 600; }
 .timeline span { font-size: 13px; color: var(--muted); }
 
-/* Project cards stacked with space between */
-.card + .card { margin-top: 24px; }
-.skills-grid .card + .card { margin-top: 0; }
+/* Separate the short project summaries with the same dividers as Experience. */
+#projects .card + .card {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 18px;
+}
 
 /* Stats — plain numbers with a thin line on top */
 .stats {
@@ -249,11 +264,83 @@ h3 { font-size: 18px; font-weight: 600; color: var(--text); }
 
 /* ===== Phones & small screens ===== */
 @media (max-width: 720px) {
-  .nav nav { display: none; }
+  .nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .nav nav a { padding: 4px 0; }
   .hero { flex-direction: column; align-items: flex-start; padding-top: 40px; gap: 24px; }
   h1 { font-size: 36px; }
   .stats, .skills-grid { grid-template-columns: 1fr; gap: 20px; }
   .timeline { grid-template-columns: 1fr 1fr; row-gap: 20px; }
   .timeline::before { display: none; }
   .job-head { flex-direction: column; gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+
+.btn {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn:hover {
+  background-color: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+.hero {
+  gap: clamp(24px, 5vw, 48px);
+  padding-top: clamp(36px, 6vw, 64px);
+  padding-bottom: clamp(32px, 5vw, 52px);
+}
+.hero h1 { font-size: clamp(32px, 5.5vw, 46px); }
+.hero-intro { max-width: 48ch; }
+.section {
+  padding-top: clamp(36px, 6vw, 56px);
+  padding-bottom: clamp(32px, 5vw, 48px);
+}
+#about .section > p { max-width: 65ch; }
+.personal-note {
+  display: grid;
+  gap: 14px;
+}
+.personal-note-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 360px);
+}
+.personal-note img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 73%;
+  border-radius: 6px;
+}
+.personal-note figcaption { max-width: 55ch; }
+.timeline { gap: 12px; }
+.timeline li { min-width: 0; }
+.job { padding-block: 20px; }
+.job-head { flex-wrap: wrap; row-gap: 2px; }
+.job-head h3 { line-height: 1.4; }
+.job ul { max-width: 68ch; }
+.nav a:focus-visible, .btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .nav nav { gap: 4px 16px; }
+  .nav nav a { padding-block: 8px; }
+  .photo, .photo-fallback { width: 132px; height: 132px; }
+  .hero .buttons { margin-top: 18px; }
+  .job-head { align-items: flex-start; }
+  .job { padding-block: 16px; }
 }
