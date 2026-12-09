@@ -285,14 +285,23 @@ h3 { font-size: 18px; font-weight: 600; color: var(--text); }
   .btn { transition: none; }
 }
 
+:root {
+  --bg: #f4f2ea;
+  --text: #123d5b;
+  --muted: #36566d;
+  --accent: #0d4166;
+  --line: #d7d8cf;
+  --button: #b74835;
+  --button-hover: #983827;
+}
 .btn {
-  background-color: var(--accent);
-  border-color: var(--accent);
+  background-color: var(--button);
+  border-color: var(--button);
   color: #fff;
 }
 .btn:hover {
-  background-color: var(--text);
-  border-color: var(--text);
+  background-color: var(--button-hover);
+  border-color: var(--button-hover);
   color: #fff;
 }
 .hero {
